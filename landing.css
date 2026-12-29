@@ -1,0 +1,181 @@
+/* The landing page only. privacy.html and terms.html use style.css.
+
+   One column on a phone and on a desktop. Headings, their short text and pictures share its centre
+   line; the word list and the questions, which are read down their first letters, keep its left edge.
+   The order is in Site/README.md. */
+
+@font-face { font-family: "Young Serif"; src: url(assets/fonts/young-serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url(assets/fonts/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --green: #1d3830;   /* the app icon's two colours */
+  --cream: #f3ede2;
+  --paper: var(--cream);
+  --ink: #182b25;
+  --soft: #4d5e56;    /* body text on paper */
+  --gone: #75817a;    /* struck words, large text only */
+  --rule: #cfccbf;
+
+  /* The spacing scale. Every margin, padding and gap is one of these. */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 72px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f1d19; --ink: var(--cream); --soft: #b3beb5; --gone: #75877e; --rule: #2c413a; }
+}
+@media (min-width: 740px) { :root { --s4: 48px; --s5: 120px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+/* iPhone: follow the text size set in Settings. */
+@supports (-webkit-touch-callout: none) { html { font: -apple-system-body; } }
+
+body, .green { background: var(--paper) url(assets/grain.png) 0 0 / 96px; }
+body { overflow-wrap: break-word; color: var(--ink); font: 400 1rem/1.5 "Familjen Grotesk", sans-serif; }
+.green {
+  --paper: var(--green); --ink: var(--cream); --soft: #c5cec3; --rule: #3d574d;
+  color: var(--ink);
+}
+
+.wrap {
+  --side: max(var(--s3), env(safe-area-inset-left), env(safe-area-inset-right));
+  max-width: calc(560px + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side);
+}
+section { padding: var(--s5) 0; }
+section.joined { padding-top: 0; }
+
+h1, h2, h3, .logo, .words { font-family: "Young Serif", serif; font-weight: 400; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; letter-spacing: -.01em; }
+/* The vw caps keep the longest word whole at the largest text sizes. */
+h1 { font-size: min(clamp(2.35rem, 7vw, 4.4rem), 14vw); line-height: 1.06; }
+/* Centred on what's drawn: full stops and the j's tail pull the letters to the left. */
+h1 span { display: block; transform: translateX(.012em); }
+h1 span:nth-child(2) { transform: translateX(.06em); }
+h2 { font-size: min(clamp(1.85rem, 1.45rem + 1.7vw, 2.9rem), 12.5vw); line-height: 1.14; }
+h3 { font-size: min(clamp(1.45rem, 1.2rem + 1vw, 1.85rem), 10vw); line-height: 1.2; }
+.wrap { text-align: center; }
+.words, .questions { text-align: left; }
+p { color: var(--soft); max-width: 34em; margin-inline: auto; text-wrap: balance; }
+h2 + p, .lead { margin-top: var(--s2); }
+h3 + p { margin-top: var(--s1); }
+.lead { font-size: 1.15rem; }
+.trust { margin-top: var(--s1); }
+.after { margin-top: var(--s4); }
+img { display: block; width: 100%; height: auto; }
+ul { list-style: none; }
+
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.links { display: flex; justify-content: center; flex-wrap: wrap; column-gap: var(--s3); }
+.links a { display: flex; align-items: center; min-height: 44px; color: var(--ink); }
+
+.get {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: var(--s1) var(--s3); border-radius: 14px;
+  background: var(--cream); color: var(--green);
+  font-size: 1.06rem; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
+}
+.get:hover { background: #fff; }
+.get:active { background: #ddd6c8; }
+.get:focus-visible { border-radius: 14px; outline-color: var(--cream); }
+
+/* Apple's own artwork: never recolour, reshape or animate it. It needs 40px of height, and a quarter
+   of its height clear on every side. */
+.badge { display: block; width: fit-content; margin: var(--s3) auto 0; }
+.badge img { width: auto; height: clamp(56px, 3.3rem, 80px); }
+.badge:focus-visible { outline-color: var(--cream); border-radius: 10px; }
+
+/* First screen */
+.hero { overflow: hidden; }
+.logo { display: flex; justify-content: center; color: var(--ink); gap: var(--s1); padding: max(var(--s3), env(safe-area-inset-top)) 0 var(--s4); font-size: 1.4rem; line-height: 1; }
+.logo svg { width: 1.34em; height: 1.283em; flex: none; }
+.phone {
+  margin: var(--s4) 0 -2px; overflow: hidden;
+  border: solid #0a1411; border-width: 8px 8px 0; border-radius: 48px 48px 0 0; background: #fff;
+}
+.phone img { aspect-ratio: 1200 / 1742; object-fit: cover; object-position: top; } /* ends between two chats */
+
+/* What's gone, what stays */
+.words { display: grid; gap: var(--s4) var(--s3); font-size: min(12.8vw, 84px); line-height: 1.2; letter-spacing: -.02em; }
+.words s { position: relative; display: inline-block; color: var(--gone); text-decoration: none; }
+.words s::after { /* the closed line in the app icon */
+  content: ""; position: absolute; left: 0; right: 0; top: .59em; height: .11em;
+  border-radius: .02em; background: var(--ink); transform-origin: left;
+}
+
+.alerts { margin-top: var(--s3); border-radius: 24px; aspect-ratio: 1320 / 860; min-height: 0; overflow: hidden; overflow: clip; } /* clip: hidden would stop the scroll effect */
+.alerts img { transform: translateY(-9.4%); } /* taller than its frame, centred */
+
+/* Hush+: one demo plays at a time. Without JavaScript each is its still first frame. */
+.demo, .rest { margin-top: var(--s4); }
+.demo button {
+  position: relative; display: block; width: 100%; margin-top: var(--s2);
+  border: 0; border-radius: 24px; overflow: hidden; background: #f2f2f7; cursor: pointer;
+}
+.demo button:focus-visible { border-radius: 24px; outline-color: var(--cream); }
+.demo video { display: block; width: 100%; height: auto; }
+.demo svg { position: absolute; right: var(--s1); bottom: var(--s1); width: 32px; height: 32px; fill: var(--cream); }
+.demo circle { fill: var(--green); }
+/* Hidden while a demo plays by itself: play when it needs a tap, pause under the pointer or focus. */
+.demo svg, .demo .pause, .demo .playing .play { display: none; }
+.demo .ask svg, .demo .playing:focus-visible svg { display: block; }
+@media (hover: hover) { .demo .playing:hover svg { display: block; } }
+.demo .playing .pause { display: inline; }
+
+/* Questions. The sign is the app icon's line: a second line crosses it while the answer is closed. */
+.questions { margin-top: var(--s3); border-top: 1px solid var(--rule); }
+details { border-bottom: 1px solid var(--rule); }
+summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  min-height: 56px; padding: var(--s2) 0; list-style: none; cursor: pointer;
+  font-weight: 600; font-size: min(1.1rem, 11vw); line-height: 1.3; text-wrap: balance;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; flex: none; width: 18px; height: 18px;
+  background: linear-gradient(currentColor 0 0) center / 18px 3px no-repeat, linear-gradient(currentColor 0 0) center / 3px 18px no-repeat;
+}
+[open] > summary::after { background-size: 18px 3px, 3px 0; }
+details p { margin: 0; font-size: min(1rem, 10vw); padding-bottom: var(--s3); padding-right: var(--s4); text-wrap: pretty; }
+
+footer { padding: var(--s4) 0; }
+footer p { margin-top: var(--s1); }
+.credit { font-size: .82rem; }
+
+/* On a phone a plain button stays at the bottom of the screen once the badge has gone. */
+.dock {
+  position: sticky; bottom: 0; z-index: 2;
+  padding: var(--s1) max(var(--s3), env(safe-area-inset-right)) max(var(--s1), env(safe-area-inset-bottom)) max(var(--s3), env(safe-area-inset-left));
+}
+.dock.away { visibility: hidden; }
+.dock .get { min-height: 48px; font-size: min(1.06rem, 26px); } /* stays small at the largest text sizes */
+.wide-only { display: none; }
+
+@media (min-width: 740px) {
+  .dock { display: none; }
+  .wide-only { display: inline-flex; min-height: 56px; padding: var(--s1) var(--s4); font-size: 1.15rem; }
+  footer .wrap { display: grid; justify-items: center; }
+  footer .links { margin-top: var(--s3); }
+}
+
+/* Scroll effects, driven by the scroll position. Nothing moves against its neighbours: words,
+   pictures and buttons keep the spacing they have at rest.
+   - The first screen, as one piece, leaves at half speed and the page slides over it.
+   - The lines close over what's gone.
+   - The Lock Screen moves inside its frame.
+   Browsers without scroll timelines, and Reduce Motion, get the page at rest. */
+main, footer { position: relative; z-index: 1; }
+main { background: var(--paper) url(assets/grain.png) 0 0 / 96px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero, .words s::after, .alerts img { animation: linear both; animation-timeline: view(); }
+    .hero { animation-name: under; animation-range: exit; }
+    .words s::after { animation-name: close; animation-range: entry 100% cover 45%; }
+    .alerts img { animation-name: inside; animation-range: cover; }
+  }
+}
+@keyframes under { to { transform: translateY(50vh); } }
+@keyframes close { from { transform: scaleX(0); } }
+@keyframes inside { from { transform: translateY(-18.8%); } to { transform: translateY(0); } }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 1px; }
